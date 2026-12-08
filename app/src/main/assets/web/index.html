@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6750a4"><title>SPO Dashboard</title>
+<style>
+:root{--seed:#6750a4;--bg:#f7f5fb;--surface:#fff;--surface2:#f0edf7;--text:#1d1b20;--muted:#686570;--outline:#ded9e5;--primary:#6750a4;--onprimary:#fff;--good:#386a45;--bad:#ba1a1a;--radius:24px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:0}
+.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{background:var(--surface);border-right:1px solid var(--outline);padding:24px 16px;display:flex;flex-direction:column;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 10px;font-weight:800;font-size:19px}.logo{width:42px;height:42px;border-radius:15px;background:var(--primary);color:white;display:grid;place-items:center;font-size:21px}
+.nav{display:grid;gap:6px}.nav button{background:transparent;color:var(--muted);padding:13px 15px;border-radius:100px;text-align:left;display:flex;gap:13px;align-items:center}.nav button.active{background:var(--surface2);color:var(--primary);font-weight:700}.nav button:hover{background:var(--surface2)}
+.side-note{margin-top:auto;background:var(--surface2);padding:15px;border-radius:18px;color:var(--muted);font-size:12px}
+main{min-width:0;padding:26px clamp(18px,4vw,54px) 50px;max-width:1450px;width:100%;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.eyebrow{color:var(--muted);font-size:13px}.top h1{font-size:clamp(25px,3vw,34px);margin:4px 0;font-weight:750;letter-spacing:-.7px}.actions{display:flex;gap:10px;align-items:center}.iconbtn,.btn{border-radius:100px;padding:11px 16px;background:var(--surface2);color:var(--text)}.btn.primary{background:var(--primary);color:var(--onprimary)}.btn.outline{border:1px solid var(--outline);background:transparent}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.card{background:var(--surface);border:1px solid color-mix(in srgb,var(--outline) 65%,transparent);border-radius:var(--radius);padding:20px;min-width:0}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:span 12}
+.cardhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}.card h2{font-size:18px;margin:0}.muted{color:var(--muted)}.big{font-size:36px;font-weight:800;letter-spacing:-1px}.pill{display:inline-flex;align-items:center;border-radius:100px;padding:5px 10px;background:var(--surface2);color:var(--primary);font-size:12px;font-weight:650}
+.statrow{display:flex;gap:14px;align-items:center}.circle{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);color:var(--primary);font-size:24px}
+.lesson{display:grid;grid-template-columns:65px 1fr auto;gap:13px;padding:13px 0;border-bottom:1px solid var(--outline);align-items:center}.lesson:last-child{border:0}.time{font-weight:750;color:var(--primary)}.lesson strong{display:block}.lesson small{color:var(--muted)}
+.subject{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--outline)}.grade{font-weight:800;background:var(--surface2);border-radius:12px;padding:6px 11px;color:var(--primary)}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:480px}th,td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--outline)}th{font-size:12px;color:var(--muted);font-weight:650}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.toolbar input,.toolbar select,.field{background:var(--surface);border:1px solid var(--outline);border-radius:14px;padding:11px 13px;color:var(--text)}
+.assignment{padding:14px 0;border-bottom:1px solid var(--outline);display:flex;justify-content:space-between;gap:14px}.assignment:last-child{border:0}
+.settingsrow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid var(--outline)}
+.swatches{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:34px;height:34px;border-radius:50%;border:3px solid var(--surface);outline:1px solid var(--outline)}
+.notice{padding:13px 15px;border-radius:16px;background:var(--surface2);color:var(--muted);font-size:13px;margin:14px 0}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+.mobilebar{display:none}
+@media(max-width:850px){.app{display:block}.sidebar{display:none}main{padding:20px 16px 90px}.span-8,.span-4,.span-6{grid-column:span 12}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--outline);padding:8px;justify-content:space-around;z-index:5}.mobilebar button{background:transparent;color:var(--muted);font-size:11px;display:grid;gap:3px;justify-items:center;padding:6px}.mobilebar button.active{color:var(--primary)}.top{align-items:flex-start}.actions .btn{display:none}}
+</style></head>
+<body><div class="app">
+<aside class="sidebar"><div class="brand"><div class="logo">S</div><div>SPO <span style="color:var(--primary)">Dashboard</span><div class="eyebrow">личный кабинет студента</div></div></div>
+<nav class="nav" id="nav">
+<button class="active" data-page="home">⌂　Главная</button><button data-page="schedule">▦　Расписание</button><button data-page="grades">★　Оценки</button><button data-page="tasks">☷　Задания</button><button data-page="settings">⚙　Настройки</button></nav>
+<div class="side-note">Демо-режим<br>Данные на экране примерные. Подключение к аккаунту АСУ РСО здесь не выполняется.</div></aside>
+<main><header class="top"><div><div class="eyebrow" id="today"></div><h1 id="pageTitle">Добро пожаловать 👋</h1><div class="muted" id="subtitle">Твоя учёба — в одном месте</div></div><div class="actions"><button class="btn outline" onclick="openPortal()">Открыть АСУ РСО ↗</button><button class="btn primary" onclick="document.getElementById('importFile').click()">Импорт данных</button><input id="importFile" type="file" accept=".json,.csv" hidden></div></header>
+<section class="page active" id="home"><div class="grid">
+<div class="card span-8"><div class="cardhead"><h2>Ближайшие занятия</h2><span class="pill">Сегодня</span></div><div id="homeLessons"></div></div>
+<div class="card span-4"><div class="cardhead"><h2>Успеваемость</h2><span class="pill">Средний балл</span></div><div class="statrow"><div class="circle">★</div><div><div class="big" id="average">4.6</div><div class="muted">по текущим оценкам</div></div></div><div class="notice">Показатель рассчитан по оценкам, загруженным в приложение.</div></div>
+<div class="card span-6"><div class="cardhead"><h2>Последние оценки</h2><button class="iconbtn" onclick="go('grades')">Все →</button></div><div id="homeGrades"></div></div>
+<div class="card span-6"><div class="cardhead"><h2>Задания</h2><button class="iconbtn" onclick="go('tasks')">Все →</button></div><div id="homeTasks"></div></div>
+<div class="card span-12"><div class="cardhead"><h2>Быстрые действия</h2></div><div class="toolbar"><button class="btn primary" onclick="go('schedule')">Посмотреть расписание</button><button class="btn" onclick="go('grades')">Открыть журнал</button><button class="btn" onclick="go('settings')">Настроить оформление</button></div></div>
+</div></section>
+<section class="page" id="schedule"><div class="card"><div class="cardhead"><h2>Расписание занятий</h2><span class="pill">Демо-данные</span></div><div class="toolbar"><select id="daySelect" onchange="renderSchedule()"><option value="Понедельник">Понедельник</option><option value="Вторник">Вторник</option><option value="Среда">Среда</option><option value="Четверг">Четверг</option><option value="Пятница">Пятница</option></select></div><div id="scheduleList"></div></div></section>
+<section class="page" id="grades"><div class="card"><div class="cardhead"><h2>Журнал оценок</h2><span class="pill" id="gradeCount"></span></div><div class="toolbar"><input id="gradeSearch" placeholder="Поиск по предмету…" oninput="renderGrades()"><select id="gradeFilter" onchange="renderGrades()"><option value="">Все оценки</option><option>5</option><option>4</option><option>3</option><option>2</option></select></div><div class="tablewrap"><table><thead><tr><th>Предмет</th><th>Оценка</th><th>Дата</th><th>Тип</th></tr></thead><tbody id="gradeRows"></tbody></table></div></div></section>
+<section class="page" id="tasks"><div class="card"><div class="cardhead"><h2>Домашние задания</h2><span class="pill">Список</span></div><div id="taskList"></div></div></section>
+<section class="page" id="settings"><div class="grid"><div class="card span-6"><h2>Внешний вид</h2><div class="settingsrow"><div><strong>Цветовая тема</strong><div class="muted">Выбери акцент приложения</div></div></div><div class="swatches" id="swatches"></div><div class="settingsrow"><div><strong>Тёмная тема</strong><div class="muted">Переключить оформление</div></div><input type="checkbox" id="darkToggle" style="width:22px;height:22px"></div></div>
+<div class="card span-6"><h2>Данные</h2><p class="muted">Импортируй JSON с оценками, расписанием и заданиями. Файл обрабатывается локально в браузере.</p><button class="btn primary" onclick="document.getElementById('importFile').click()">Выбрать файл</button><button class="btn outline" style="margin-left:8px" onclick="resetDemo()">Вернуть демо-данные</button><div class="notice">Не вводи здесь пароль от АСУ РСО или Госуслуг. Приложение не запрашивает учётные данные.</div></div>
+<div class="card span-12"><h2>Формат импорта JSON</h2><pre style="white-space:pre-wrap;color:var(--muted);font-size:12px">{
+  "grades":[{"subject":"Математика","value":5,"date":"08.12.2026","type":"Практическая"}],
+  "schedule":{"Понедельник":[{"time":"09:00","subject":"Математика","room":"204","teacher":"Иванов И.И."}]},
+  "tasks":[{"subject":"История","title":"Подготовить конспект","due":"10.12.2026"}]
+}</pre></div></div></section>
+</main></div>
+<nav class="mobilebar" id="mobileNav"><button class="active" data-page="home">⌂<span>Главная</span></button><button data-page="schedule">▦<span>Расписание</span></button><button data-page="grades">★<span>Оценки</span></button><button data-page="tasks">☷<span>Задания</span></button><button data-page="settings">⚙<span>Настройки</span></button></nav>
+<script>
+const demo={
+schedule:{
+"Понедельник":[{time:"09:00",subject:"Математика",room:"204",teacher:"Иванов И. И."},{time:"10:45",subject:"Информатика",room:"312",teacher:"Петрова А. С."},{time:"12:30",subject:"История",room:"108",teacher:"Сидоров П. Н."}],
+"Вторник":[{time:"09:00",subject:"Физика",room:"215",teacher:"Кузнецов А. В."},{time:"10:45",subject:"Русский язык",room:"201",teacher:"Смирнова Е. А."}],
+"Среда":[{time:"09:00",subject:"Основы алгоритмизации",room:"310",teacher:"Петрова А. С."},{time:"10:45",subject:"Математика",room:"204",teacher:"Иванов И. И."}],
+"Четверг":[{time:"09:00",subject:"История",room:"108",teacher:"Сидоров П. Н."},{time:"10:45",subject:"Физкультура",room:"Зал",teacher:"Орлов Д. М."}],
+"Пятница":[{time:"09:00",subject:"Информатика",room:"312",teacher:"Петрова А. С."},{time:"10:45",subject:"Физика",room:"215",teacher:"Кузнецов А. В."}]},
+grades:[{subject:"Математика",value:5,date:"08.12.2026",type:"Практическая"},{subject:"Информатика",value:5,date:"07.12.2026",type:"Лабораторная"},{subject:"История",value:4,date:"05.12.2026",type:"Ответ на уроке"},{subject:"Физика",value:4,date:"04.12.2026",type:"Контрольная"},{subject:"Русский язык",value:5,date:"03.12.2026",type:"Самостоятельная"}],
+tasks:[{subject:"История",title:"Подготовить конспект по теме занятия",due:"10.12.2026"},{subject:"Математика",title:"Решить задания к практической работе",due:"11.12.2026"},{subject:"Информатика",title:"Завершить лабораторную работу",due:"12.12.2026"}]};
+let data=JSON.parse(JSON.stringify(demo));
+const titles={home:["Добро пожаловать 👋","Твоя учёба — в одном месте"],schedule:["Расписание","План занятий на неделю"],grades:["Оценки","История твоей успеваемости"],tasks:["Задания","Не забудь про дедлайны"],settings:["Настройки","Персонализируй приложение"]};
+function go(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));pageTitle.textContent=titles[p][0];subtitle.textContent=titles[p][1];}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function lessonHTML(l){return `<div class="lesson"><div class="time">${esc(l.time||'—')}</div><div><strong>${esc(l.subject||'Занятие')}</strong><small>${esc(l.teacher||'')} · ${esc(l.room||'')}</small></div><span class="pill">Урок</span></div>`}
+function renderSchedule(){let day=daySelect.value; scheduleList.innerHTML=(data.schedule?.[day]||[]).map(lessonHTML).join('')||'<div class="empty">На этот день занятий нет</div>'}
+function renderGrades(){let q=(gradeSearch.value||'').toLowerCase(),f=gradeFilter.value;let a=(data.grades||[]).filter(g=>(g.subject||'').toLowerCase().includes(q)&&(!f||String(g.value)===f));gradeRows.innerHTML=a.map(g=>`<tr><td>${esc(g.subject)}</td><td><span class="grade">${esc(g.value)}</span></td><td>${esc(g.date||'—')}</td><td>${esc(g.type||'—')}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">Ничего не найдено</td></tr>';gradeCount.textContent=`${a.length} записей`}
+function renderTasks(){taskList.innerHTML=(data.tasks||[]).map(t=>`<div class="assignment"><div><strong>${esc(t.subject||'Предмет')}</strong><div class="muted">${esc(t.title||'')}</div></div><span class="pill">${esc(t.due||'Без срока')}</span></div>`).join('')||'<div class="empty">Заданий пока нет</div>'}
+function render(){let lessons=Object.values(data.schedule||{}).flat().slice(0,3);homeLessons.innerHTML=lessons.map(lessonHTML).join('')||'<div class="empty">Импортируй расписание, чтобы увидеть занятия</div>';homeGrades.innerHTML=(data.grades||[]).slice(0,4).map(g=>`<div class="subject"><span>${esc(g.subject)}</span><span class="grade">${esc(g.value)}</span></div>`).join('')||'<div class="empty">Нет оценок</div>';homeTasks.innerHTML=(data.tasks||[]).slice(0,3).map(t=>`<div class="subject"><span>${esc(t.subject)}<br><small class="muted">${esc(t.title)}</small></span><span class="pill">${esc(t.due||'')}</span></div>`).join('')||'<div class="empty">Нет заданий</div>';let g=data.grades||[];average.textContent=g.length?(g.reduce((s,x)=>s+Number(x.value||0),0)/g.length).toFixed(2):'—';renderSchedule();renderGrades();renderTasks()}
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openPortal(){window.open('https://spo.asurso.ru/students/student.html','_blank','noopener')}
+function resetDemo(){data=JSON.parse(JSON.stringify(demo));render()}
+importFile.onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let txt=await f.text(),obj;if(f.name.endsWith('.json'))obj=JSON.parse(txt);else{let lines=txt.trim().split(/\r?\n/),headers=lines.shift().split(',').map(x=>x.trim());obj={grades:lines.map(line=>{let vals=line.split(',');return Object.fromEntries(headers.map((h,i)=>[h,vals[i]?.trim()]))})}};data={...data,...obj};render();alert('Данные импортированы в это приложение.');}catch(err){alert('Не удалось прочитать файл. Проверь формат JSON или CSV.')}e.target.value=''};
+const colors=['#6750a4','#006a60','#0061a4','#8c4a60','#7a5900','#465f91','#52634a'];
+swatches.innerHTML=colors.map(c=>`<button class="swatch" style="background:${c}" aria-label="Цвет ${c}" onclick="setColor('${c}')"></button>`).join('');
+function setColor(c){document.documentElement.style.setProperty('--primary',c);document.documentElement.style.setProperty('--seed',c)}
+darkToggle.onchange=()=>{let d=darkToggle.checked;let s=document.documentElement.style;s.setProperty('--bg',d?'#141218':'#f7f5fb');s.setProperty('--surface',d?'#211f26':'#fff');s.setProperty('--surface2',d?'#302d37':'#f0edf7');s.setProperty('--text',d?'#e7e1e9':'#1d1b20');s.setProperty('--muted',d?'#c9c3cf':'#686570');s.setProperty('--outline',d?'#49454f':'#ded9e5');};
+today.textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+render();
+</script></body></html>
